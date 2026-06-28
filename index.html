@@ -1,0 +1,281 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>ฟุตบอลโลก 2026</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Kanit:wght@300;500;700&display=swap" rel="stylesheet">
+
+<style>
+
+*{
+margin:0;
+padding:0;
+box-sizing:border-box;
+font-family:'Kanit',sans-serif;
+}
+
+body{
+display:flex;
+justify-content:center;
+align-items:center;
+height:100vh;
+overflow:hidden;
+background:linear-gradient(#58c96c,#2f8f3b);
+}
+
+.card{
+position:relative;
+width:420px;
+padding:40px;
+text-align:center;
+background:rgba(255,255,255,.9);
+border-radius:25px;
+box-shadow:0 20px 40px rgba(0,0,0,.2);
+z-index:10;
+}
+
+h1{
+color:#147b30;
+margin-bottom:15px;
+font-size:38px;
+}
+
+p{
+font-size:20px;
+color:#444;
+margin-bottom:30px;
+}
+
+button{
+padding:14px 30px;
+margin:10px;
+font-size:20px;
+border:none;
+border-radius:50px;
+cursor:pointer;
+transition:.3s;
+font-weight:bold;
+}
+
+#brazil{
+background:#FFD700;
+color:#006400;
+}
+
+#japan{
+background:white;
+color:#d40000;
+border:3px solid #d40000;
+}
+
+button:hover{
+transform:scale(1.08);
+}
+
+.ball{
+position:fixed;
+bottom:-60px;
+font-size:35px;
+animation:float linear infinite;
+pointer-events:none;
+}
+
+@keyframes float{
+
+0%{
+transform:translateY(0) rotate(0deg);
+opacity:0;
+}
+
+20%{
+opacity:1;
+}
+
+100%{
+transform:translateY(-120vh) rotate(720deg);
+opacity:0;
+}
+
+}
+
+</style>
+
+</head>
+
+<body>
+
+<div class="card">
+
+<h1>🏆 ฟุตบอลโลก</h1>
+
+<p>คุณเชียร์ทีมไหน?</p>
+
+<button id="brazil">🇧🇷 บราซิล</button>
+
+<button id="japan">🇯🇵 ญี่ปุ่น</button>
+
+</div>
+
+<script>
+
+function balls(num){
+
+for(let i=0;i<num;i++){
+
+let ball=document.createElement("div");
+
+ball.className="ball";
+
+ball.innerHTML="⚽";
+
+ball.style.left=Math.random()*100+"vw";
+ball.style.fontSize=(25+Math.random()*30)+"px";
+ball.style.animationDuration=(3+Math.random()*4)+"s";
+ball.style.animationDelay=Math.random()*5+"s";
+
+document.body.appendChild(ball);
+
+}
+
+}
+
+balls(60);
+
+document.getElementById("brazil").onclick=function(){
+
+document.body.innerHTML=`
+
+<style>
+
+body{
+margin:0;
+display:flex;
+justify-content:center;
+align-items:center;
+height:100vh;
+overflow:hidden;
+background:linear-gradient(#58c96c,#2f8f3b);
+font-family:Kanit,sans-serif;
+}
+
+.result{
+text-align:center;
+z-index:10;
+color:white;
+}
+
+.ball{
+position:fixed;
+bottom:-60px;
+font-size:35px;
+animation:float linear infinite;
+}
+
+@keyframes float{
+
+0%{
+transform:translateY(0) rotate(0deg);
+opacity:0;
+}
+
+20%{
+opacity:1;
+}
+
+100%{
+transform:translateY(-120vh) rotate(720deg);
+opacity:0;
+}
+
+}
+
+</style>
+
+<div class="result">
+
+<h1 style="font-size:70px;">🇧🇷</h1>
+
+<h2 style="font-size:55px;">บราซิลแชมป์!</h2>
+
+<p style="font-size:28px;">Vamos Brasil!</p>
+
+</div>
+
+`;
+
+balls(150);
+
+}
+
+document.getElementById("japan").onclick=function(){
+
+document.body.innerHTML=`
+
+<style>
+
+body{
+margin:0;
+display:flex;
+justify-content:center;
+align-items:center;
+height:100vh;
+overflow:hidden;
+background:linear-gradient(#58c96c,#2f8f3b);
+font-family:Kanit,sans-serif;
+}
+
+.result{
+text-align:center;
+z-index:10;
+color:white;
+}
+
+.ball{
+position:fixed;
+bottom:-60px;
+font-size:35px;
+animation:float linear infinite;
+}
+
+@keyframes float{
+
+0%{
+transform:translateY(0) rotate(0deg);
+opacity:0;
+}
+
+20%{
+opacity:1;
+}
+
+100%{
+transform:translateY(-120vh) rotate(720deg);
+opacity:0;
+}
+
+}
+
+</style>
+
+<div class="result">
+
+<h1 style="font-size:70px;">🇯🇵</h1>
+
+<h2 style="font-size:55px;">ญี่ปุ่นสู้สุดใจ!</h2>
+
+<p style="font-size:28px;">Nippon!</p>
+
+</div>
+
+`;
+
+balls(150);
+
+}
+
+</script>
+
+</body>
+</html>
